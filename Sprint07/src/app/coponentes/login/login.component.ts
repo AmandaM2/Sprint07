@@ -1,34 +1,38 @@
 import { Component } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-login',
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css'
 })
 export class LoginComponent {
-  usuario={
+  usuario = {
     nome:"",
     senha:""
   }
 
-  errorMenssage:string|null=null;
-
+  //injetar o authservice e o router para usar os metodos 
   constructor(private authService: AuthService, private router:Router){}
 
+  errorMessage:string|null=null;
+
   login(){
-    this.errorMenssage = null;
+    this.errorMessage = null //limpar erros anteriores 
     this.authService.login(this.usuario).subscribe({
-      next:(response) => {
-        console.log("login bem sucedido",response);
-        this.router.navigate(['/home']);
-        },
+      //Caso o usuario consiga fazer login
+      next:(reponse)=>{
+        console.log("Parabens, conseguiu entrar");
+        this.router.navigate(['/home'])
+      },
+      //Caso deu problema no login
       error:(err)=>{
-        console.error('falha no login');
-        this.errorMenssage = err.erro.message||"usuario ou senha invalidos"
+        console.log("Falhou em fazer login");
       }
     });
   }
+
 }
